@@ -112,6 +112,22 @@ export default class Paste extends Module {
     }
 
     /**
+     * Let the host rewrite pasted HTML before it is sanitized and split into Blocks.
+     * If the preprocessor throws, the original HTML is used.
+     */
+    if (htmlData && this.config.pasteHtmlPreprocessor) {
+      try {
+        const processed = this.config.pasteHtmlPreprocessor(htmlData);
+
+        if (typeof processed === 'string') {
+          htmlData = processed;
+        }
+      } catch (e) {
+        _.log('pasteHtmlPreprocessor failed, the original HTML is used', 'warn', e);
+      }
+    }
+
+    /**
      *  If text was drag'n'dropped, wrap content with P tag to insert it as the new Block
      */
     if (isDragNDrop && plainData.trim() && htmlData.trim()) {

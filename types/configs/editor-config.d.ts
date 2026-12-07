@@ -122,4 +122,10 @@ export interface EditorConfig {
    * A function that intercepts the pasted data and returns a modified version of the data
    */
   pasteInterceptor?(data: PasteData, ctrl: Paste): PasteData;
+
+  /**
+   * A function that rewrites pasted (or dropped) HTML before it is sanitized and split into Blocks.
+   * Not called for plain-text pastes, files or Editor.js's own clipboard data.
+   */
+  pasteHtmlPreprocessor?(html: string): string;
 }
